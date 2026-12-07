@@ -1,0 +1,16 @@
+# Trusted historical v1.0 identity for separate metadata rebuilds.
+# Expected rows/weeks/source SHA come only from the SHA-pinned split manifest.
+schema_version: research-run-1
+scope: historical_v1_metadata_rebuild
+source_path: data/raw/home_credit_processed.parquet
+split_path: data/processed/temporal_split_real.json
+split_sha256: f47f3e114f72e01d66afe07b5ad0dc32219aed4e7e3c5fd424b579cbf493049c
+dictionary_path: configs/feature_dictionary.csv
+dictionary_sha256: 1502179d52d657f96e964ddaebc2a60865f3c8e7c3c125772f2dd7efd242b34a
+whitelist_path: configs/research_features.yaml
+whitelist_sha256: 6dfbf41504d3378ac31b8357ad90d02cf606c2f8c2f3d4555f1c945876590285
+decisions_path: configs/research_metadata_v1.yaml
+decisions_sha256: 7a120c544743f86af81bb5a9a9880e56ad04fc1c54e352269d0548fcabce0d3e
+output_path: data/processed/metadata_v1_1_single_source
+sql_path: sql/build_features.sql
+sql_sha256: 1283bc37c929fbdca4e35cfb13219e74f58a68c20e84a2bbe06aeed83c50a4f1

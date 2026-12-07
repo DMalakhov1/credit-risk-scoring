@@ -1,0 +1,17 @@
+FAST:
+  train_fraction: 0.05
+  min_available_gib: 2
+  max_trees: 100
+  max_depth: 3
+  logistic_max_iter: 200
+  early_stopping_rounds: 20
+STANDARD:
+  min_available_gib: 4
+  max_trees: 400
+  max_depth: 4
+  logistic_max_iter: 1000
+FULL:
+  min_available_gib: 6
+  max_trees: 800
+  max_depth: 6
+  max_trials_per_model: 8

@@ -1,0 +1,10 @@
+# Fixed before M05/M07 STANDARD; NativeNumericModel supplies library defaults.
+max_trees: 400
+max_depth: 4
+learning_rate: 0.05
+early_stopping_rounds: 30
+seed: 42
+threads: 2
+catboost_eval_metric: AUC
+xgboost_eval_metric: logloss
+tree_method: hist

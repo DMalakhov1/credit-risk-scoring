@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-risk-modeling"
+version = "0.1.0"
+description = "Reproducible retrospective credit-risk research"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas",
+    "numpy",
+    "duckdb",
+    "pyarrow",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "ipykernel",
+    "coverage==7.18.0",
+]
+benchmark = [
+    "scikit-learn==1.9.1",
+    "catboost==1.2.10",
+    "xgboost==3.4.1",
+    "psutil>=7,<8",
+    "joblib>=1.6,<2",
+    "threadpoolctl>=3,<4",
+]
+scorecard = [
+    "optbinning==1.1.0",
+]
+dashboard = [
+    "streamlit>=1.40,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["credit_risk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+extend-exclude = ["notebooks/colab_runner.ipynb"]  # Frozen source ZIP provenance.
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

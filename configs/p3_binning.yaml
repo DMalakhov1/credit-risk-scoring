@@ -1,0 +1,18 @@
+# Initial FAST limits: ~15.5k Train rows and ~630 bads; 23 fields fitted serially.
+# No monotonic trend is imposed until field semantics and temporal stability are checked.
+prebinning_method: quantile
+solver: cp
+max_n_prebins: 10
+min_prebin_size: 0.05
+min_bin_size: 0.05
+max_n_bins: 5
+min_bin_n_event: 5
+min_bin_n_nonevent: 50
+time_limit_seconds: 5
+monotonic_trend: null
+woe_smoothing_alpha: 0.5
+special_minus_one:
+  - avgdbddpdlast24m_3658932P
+  - maxdbddpdlast1m_3658939P
+  - maxdbddpdtollast12m_3658940P
+  - maxdbddpdtollast6m_4187119P

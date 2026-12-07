@@ -1,0 +1,7 @@
+name: credit-risk
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+# Portable bootstrap only. Install requirements.txt with pip after activation.

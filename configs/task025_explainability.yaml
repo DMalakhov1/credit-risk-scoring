@@ -1,0 +1,9 @@
+seed: 42
+train_rows: 128
+validation_rows: 128
+threads: 2
+margin_abs_tolerance: 1.0e-5
+raw_pd_abs_tolerance: 1.0e-6
+linear_margin_abs_tolerance: 1.0e-10
+linear_pd_abs_tolerance: 1.0e-12
+top_dependence_features: 3

@@ -1,0 +1,351 @@
+# Historical v1.0 research decisions, extracted from approved local metadata.
+# Changes require a new protocol; no observed profile statistics are encoded here.
+schema_version: research-metadata-1
+assessments:
+  maxdpdfrom6mto36m_3546853P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Окно 6–36 месяцев описывает прошлую просрочку; дата отсчёта и
+      P-кодировка не подтверждены.
+  maxdpdlast12m_727P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Максимум за 12 месяцев экономически осмыслен как история; cutoff
+      до решения неизвестен.
+  maxdpdlast24m_143P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Длинное окно истории описано источником; пересечение с 12-месячным
+      окном не отбираем по target.
+  maxdpdlast3m_392P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Короткое окно прошлой просрочки; точная дата снимка и преобразование
+      P неизвестны.
+  maxdpdlast6m_474P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Шестимесячная история может отражать недавнюю дисциплину; cutoff
+      не доказан.
+  numinstls_657L:
+    status: review
+    reason: 'История платежей: нужны период, отсечка и агрегирование.'
+    research_status: research_eligible
+    research_reason: Счётчик взносов без пропусков на Train; охват договоров и время
+      агрегирования неизвестны.
+  numinstlsallpaid_934L:
+    status: review
+    reason: 'История платежей: нужны период, отсечка и агрегирование.'
+    research_status: review
+    research_reason: Счётчик оплаченных взносов превышает numinstls в 176 422 Train
+      строках; база счёта неясна.
+  pctinstlsallpaidlat10d_839L:
+    status: review
+    reason: 'История платежей: нужны период, отсечка и агрегирование.'
+    research_status: review
+    research_reason: Процент поздних платежей имеет неизвестный знаменатель и окно;
+      возможны платежи после решения.
+  totalsettled_863A:
+    status: review
+    reason: 'История платежей: нужны период, отсечка и агрегирование.'
+    research_status: review
+    research_reason: Сумма платежей может включать платежи после решения; A-преобразование
+      и cutoff неизвестны.
+  totaldebt_9A:
+    status: review
+    reason: Почти дубликат currdebt; различия и формула преобразования не объяснены.
+    research_status: review
+    research_reason: Почти совпадает с currdebt, но отличается в 795 Train строках;
+      смысл расхождений неизвестен.
+  currdebt_22A:
+    status: review
+    reason: Почти дубликат totaldebt; дата снимка и преобразование неизвестны.
+    research_status: review
+    research_reason: Текущий долг зависит от момента снимка; почти дублирует totaldebt
+      и имеет неизвестную A-шкалу.
+  credamount_770A:
+    status: review
+    reason: Размер запрашиваемого кредита вероятно известен при заявке, но версия
+      поля и формула A не подтверждены.
+    research_status: research_eligible
+    research_reason: На Train сумма положительна (2 000–600 000); годится для экспериментального
+      log1p, но заявочная/одобренная версия не установлена.
+  mobilephncnt_593L:
+    status: review
+    reason: 'Профиль: нужны дата, смысл кода и proxy review.'
+    research_status: review
+    research_reason: Совместное пользование мобильным номером может кодировать домохозяйство
+      и социальный proxy.
+  homephncnt_628L:
+    status: review
+    reason: 'Профиль: нужны дата, смысл кода и proxy review.'
+    research_status: review
+    research_reason: Количество домашних телефонов может отражать доступ к связи и
+      социальный proxy.
+  numactivecreds_622L:
+    status: review
+    reason: 'Долг: нужны дата снимка, охват и источник агрегата.'
+    research_status: research_eligible
+    research_reason: Число активных кредитов экономически осмысленно как нагрузка;
+      snapshot неизвестен.
+  applicationcnt_361L:
+    status: review
+    reason: 'Долг: нужны дата снимка, охват и источник агрегата.'
+    research_status: review
+    research_reason: Связь заявок по email может включать будущие заявки и proxy семейной/цифровой
+      доступности.
+  applications30d_658L:
+    status: review
+    reason: 'Долг: нужны дата снимка, охват и источник агрегата.'
+    research_status: review
+    research_reason: 30-дневное окно заявок названо, но отсечка и включение текущей
+      заявки неизвестны.
+  applicationscnt_1086L:
+    status: review
+    reason: 'Долг: нужны дата снимка, охват и источник агрегата.'
+    research_status: review
+    research_reason: Связь заявок по телефону может включать будущие записи и социальный
+      proxy.
+  applicationscnt_464L:
+    status: review
+    reason: 'Долг: нужны дата снимка, охват и источник агрегата.'
+    research_status: review
+    research_reason: Заявки других клиентов того же работодателя создают proxy работодателя;
+      окно/cutoff не доказаны.
+  applicationscnt_629L:
+    status: review
+    reason: 'Долг: нужны дата снимка, охват и источник агрегата.'
+    research_status: review
+    research_reason: Семидневный счётчик по работодателю может включать соседние будущие
+      заявки и proxy.
+  avgdbddpdlast24m_3658932P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Средняя история DPD/DBD наблюдается с отрицательными значениями
+      и -1; только исходный уровень.
+  amtinstpaidbefduel24m_4187115A:
+    status: review
+    reason: Конфликт определения между источниками; формула суммы и временное окно
+      не подтверждены.
+    research_status: review
+    research_reason: 'Источники расходятся: сумма против числа взносов; семантика,
+      A-шкала и время неизвестны.'
+  maxdbddpdlast1m_3658939P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Недавний DPD/DBD имеет 61.2% NULL и -1; эти состояния исследуются
+      раздельно без замены.
+  maxdbddpdtollast12m_3658940P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Исторический максимум с tolerance; смысл tolerance и P/-1 остаётся
+      неизвестным.
+  maxdbddpdtollast6m_4187119P:
+    status: review
+    reason: 'История платежей: нужны отсечка, окно и смысл P/-1.'
+    research_status: research_eligible
+    research_reason: Исторический максимум за 6 месяцев; высокий NULL и -1 не перекодируем.
+  numinstpaidlate1d_3546852L:
+    status: review
+    reason: 'История платежей: нужны период, отсечка и агрегирование.'
+    research_status: research_eligible
+    research_reason: Счётчик поздних взносов (27.1% NULL) возможен как исходный сигнал;
+      cutoff неизвестен.
+  numberofqueries_373L:
+    status: review
+    reason: Совпадает с days360 на Train; нужна проверка периода подсчёта и времени
+      бюро-снимка.
+    research_status: research_eligible
+    research_reason: Счётчик бюро-запросов; на Train равен days360 с той же маской
+      NULL, но период не подтверждён.
+  days120_123L:
+    status: review
+    reason: 'Запросы бюро: нужны момент ответа, окно и подсчёт.'
+    research_status: research_eligible
+    research_reason: Бюро-показатель окна 120 дней можно исследовать отдельно; единица
+      и база счёта неизвестны.
+  days180_256L:
+    status: review
+    reason: 'Запросы бюро: нужны момент ответа, окно и подсчёт.'
+    research_status: research_eligible
+    research_reason: Бюро-показатель окна 180 дней можно исследовать отдельно; сопоставимость
+      с 120/360 не доказана.
+  days30_165L:
+    status: review
+    reason: 'Запросы бюро: нужны момент ответа, окно и подсчёт.'
+    research_status: research_eligible
+    research_reason: Бюро-показатель 30 дней допускает исследование исходного уровня;
+      долю к total пока не строим.
+  days90_310L:
+    status: review
+    reason: 'Запросы бюро: нужны момент ответа, окно и подсчёт.'
+    research_status: research_eligible
+    research_reason: Бюро-показатель 90 дней допускает исходное исследование; границы
+      окна неизвестны.
+  days360_512L:
+    status: exclude
+    reason: Полностью совпадает с numberofqueries_373L на всех совместно наблюдаемых
+      Train строках и имеет те же пропуски; избыточен.
+    research_status: exclude
+    research_reason: Полностью совпадает с numberofqueries_373L на всех совместно
+      наблюдаемых Train строках и имеет те же пропуски; избыточен.
+  sex_738L:
+    status: exclude
+    reason: Прямой чувствительный атрибут пола; исключён из базовой модели.
+    research_status: exclude
+    research_reason: Прямой чувствительный атрибут пола; исключён из базовой модели.
+  education_927M:
+    status: review
+    reason: Категория образования маскирована; возможный социальный proxy и время
+      получения неизвестны.
+    research_status: review
+    research_reason: Маскированное образование — вероятный социальный proxy; категории
+      не расшифрованы.
+  incometype_1044T:
+    status: review
+    reason: Тип дохода может кодировать социальную группу; нужны дата и fairness review.
+    research_status: review
+    research_reason: Категории типа дохода включают HANDICAPPED; возможен proxy инвалидности/здоровья.
+  familystate_447L:
+    status: exclude
+    reason: Семейное положение — чувствительная/социальная характеристика; не использовать
+      в базовой модели.
+    research_status: exclude
+    research_reason: Семейное положение — чувствительная/социальная характеристика;
+      не использовать в базовой модели.
+  empl_employedtotal_800L:
+    status: review
+    reason: Категория стажа с высокой долей пропусков; возможен process/proxy signal;
+      нужна дата снимка.
+    research_status: review
+    research_reason: Стаж имеет 63.0% NULL на Train; процесс сбора и социальный proxy
+      не объяснены.
+  language1_981M:
+    status: exclude
+    reason: Языковая группа может быть proxy происхождения; маскированная кодировка
+      и время снимка неизвестны.
+    research_status: exclude
+    research_reason: Языковая группа может быть proxy происхождения; маскированная
+      кодировка и время снимка неизвестны.
+  mainoccupationinc_384A:
+    status: review
+    reason: Доход вероятно заявлен до решения, но период, валюта, версия и формула
+      A не подтверждены.
+    research_status: research_eligible
+    research_reason: Доход экономически релевантен как исходный уровень; период/валюта/A-шкала
+      и один ноль неизвестны.
+  age:
+    status: exclude
+    reason: Возраст вычислен на 2024-01-01 после решения; исходная дата рождения отсутствует;
+      возраст также чувствителен.
+    research_status: exclude
+    research_reason: Возраст вычислен на 2024-01-01 после решения; исходная дата рождения
+      отсутствует; возраст также чувствителен.
+  maritalst_385M:
+    status: exclude
+    reason: Внешний семейный статус, маскированная кодировка; социальный proxy и время
+      снимка неизвестно.
+    research_status: exclude
+    research_reason: Внешний семейный статус, маскированная кодировка; социальный
+      proxy и время снимка неизвестно.
+  requesttype_4525192L:
+    status: review
+    reason: Тип запроса к внешнему источнику; нужна дата ответа и проверка process/proxy
+      signal.
+    research_status: review
+    research_reason: Тип внешнего запроса содержит SOCIAL/PENSION и может раскрывать
+      социальный статус.
+  description_5085714M:
+    status: review
+    reason: Конфликт определения product description/client category; маскированный
+      возможный proxy.
+    research_status: review
+    research_reason: 'Источники расходятся: продукт или категория клиента; маскированный
+      возможный proxy.'
+derived_features:
+- feature_name: dpd_last12m_missing
+  source_features: maxdpdlast12m_727P
+  mathematical_formula: 1[isna(x)]
+  economic_rationale: Наличие платежной истории/ответа источника
+  assumptions: Пропуск сформирован до решения; причина воспроизводима
+  edge_cases: NA и -1 различаются
+  leakage_risk: process/timing proxy
+  implementation_status: implemented_experimental_train_only
+- feature_name: dpd_last1m_missing
+  source_features: maxdbddpdlast1m_3658939P
+  mathematical_formula: 1[isna(x)]
+  economic_rationale: Доступность недавней истории
+  assumptions: Пропуск известен до решения
+  edge_cases: -1 оставлять отдельным значением до расшифровки
+  leakage_risk: process/timing proxy
+  implementation_status: implemented_experimental_train_only
+- feature_name: dpd_last1m_minus_one
+  source_features: maxdbddpdlast1m_3658939P
+  mathematical_formula: 1[x == -1] when observed; NA otherwise
+  economic_rationale: Возможное особое состояние DPD
+  assumptions: Семантика -1 подтверждена источником
+  edge_cases: NA отдельно; другие отрицательные значения отдельно
+  leakage_risk: unknown P transform; timing
+  implementation_status: implemented_experimental_train_only
+- feature_name: bureau_queries_recent_share
+  source_features: days30_165L|numberofqueries_373L
+  mathematical_formula: days30_165L / numberofqueries_373L if denominator > 0 else
+    NA
+  economic_rationale: Доля недавних запросов
+  assumptions: Одинаковая база, общее окно и даты снимка подтверждены
+  edge_cases: 0/0 and NA -> NA; проверить числитель <= знаменателя
+  leakage_risk: bureau snapshot/timing
+  implementation_status: deferred_unverified_comparability
+- feature_name: paid_instalment_share
+  source_features: numinstlsallpaid_934L|numinstls_657L
+  mathematical_formula: numinstlsallpaid_934L / numinstls_657L if denominator > 0
+    else NA
+  economic_rationale: Доля оплаченных взносов
+  assumptions: Совпадают договоры, период и cutoff
+  edge_cases: 0 denominator/NA -> NA; доля >1 требует проверки
+  leakage_risk: post-decision payments
+  implementation_status: deferred_observed_incompatibility
+- feature_name: current_debt_to_income
+  source_features: currdebt_22A|mainoccupationinc_384A
+  mathematical_formula: x/y if y>0 else NA
+  economic_rationale: Масштаб долга относительно дохода, не DTI
+  assumptions: Валюта, период дохода и формула A сопоставимы; оба значения до решения
+  edge_cases: 0/negative income or NA -> NA; крупные хвосты
+  leakage_risk: amount transform and snapshot
+  implementation_status: deferred_monetary_units
+- feature_name: credit_amount_to_income
+  source_features: credamount_770A|mainoccupationinc_384A
+  mathematical_formula: credamount_770A / mainoccupationinc_384A if income > 0 else
+    NA
+  economic_rationale: Масштаб заявки относительно дохода
+  assumptions: Заявочная версия суммы и доход известны до решения; единицы сопоставимы
+  edge_cases: 0/negative income or NA -> NA
+  leakage_risk: approved-vs-requested amount and transform
+  implementation_status: deferred_monetary_units
+- feature_name: debt_to_credit_amount
+  source_features: currdebt_22A|credamount_770A
+  mathematical_formula: x/y if y>0 else NA
+  economic_rationale: Относительный масштаб долга и заявки
+  assumptions: Одинаковая валюта/время; сумма кредита запрошенная, а не одобренная
+  edge_cases: 0 denominator/NA -> NA; >1 возможно
+  leakage_risk: approved amount leakage and transform
+  implementation_status: deferred_monetary_units
+- feature_name: log1p_requested_amount
+  source_features: credamount_770A
+  mathematical_formula: ln(1 + credamount_770A) if x >= 0 else NA
+  economic_rationale: Сжать правый хвост масштаба заявки
+  assumptions: Неотрицательная шкала и заявочная версия подтверждены; единица осмысленна
+  edge_cases: x<0/NA -> NA; зависимость от единицы
+  leakage_risk: A transform; approved amount
+  implementation_status: implemented_experimental_train_only
+profile_rules:
+  correlation_min_periods: 100
+  strong_pair_threshold: 0.8

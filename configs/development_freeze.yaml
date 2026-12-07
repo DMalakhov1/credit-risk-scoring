@@ -1,0 +1,39 @@
+seed: 42
+bootstrap_repeats: 1000
+bootstrap_ci_percentiles: [2.5, 97.5]
+development_weeks: [84, 85]
+validation_weeks: [72, 73, 74, 75, 76, 77, 78, 79, 80]
+train_reference_weeks: [50, 71]
+monitoring:
+  numeric_quantiles: 10
+  psi_count_smoothing: 0.5
+  green_amber: 0.10
+  amber_red: 0.25
+  special_minus_one_from: configs/baseline_p2.yaml
+policy:
+  ead: 1.0
+  lgd: [0.30, 0.50, 0.70]
+  margin: [0.05, 0.10, 0.20]
+  costs: [0.01]
+  risk_appetite_expected_br: [0.01, 0.02, 0.03]
+  base: {lgd: 0.50, margin: 0.10, costs: 0.01, risk_appetite_expected_br: 0.02}
+  approve_rule: pd_less_than_or_equal_cutoff
+  cutoff_candidates: unique_pd_whole_tie_groups_plus_no_approval
+  choice: max_total_expected_profit_subject_to_expected_br_then_fewer_approvals
+  no_approval_when_best_profit_nonpositive: true
+  equal_volume: common_attainable_approval_counts_nearest_to_rates
+  equal_volume_fallback: uniform_fractional_boundary_tie_diagnostic_only
+  equal_volume_target_rates: [0.10, 0.25, 0.50, 0.75]
+oot_evaluation:
+  frozen_candidates: [M04, M05, M07]
+  apply_same_rows_and_frozen_base_scenario_cutoffs: true
+  report_discrimination: [auc, gini, ks, average_precision]
+  report_calibration: [brier, log_loss, mean_pd, observed_br, observed_over_expected]
+  report_stability: [weekly_gini, pd_psi, factor_csi, missing_rate]
+  report_policy: [approval_rate, observed_approved_br, expected_approved_br, expected_loss, expected_profit, conditional_realized_outcome]
+  report_interpretability: [M04_scorecard_points_and_woe, M05_M07_feature_importance]
+  comparison_rule: report_each_axis_separately_and_pareto_dominance_no_weighted_sum
+  pareto_directions: {gini: higher, log_loss: lower, absolute_oe_error: lower, pd_psi: lower, expected_profit: higher}
+  champion_rule: no_automatic_single_winner_report_tradeoffs_and_interpretability
+  no_post_oot_model_calibrator_policy_or_cutoff_changes: true
+  target_maturity_required_for_target_dependent_claims: true

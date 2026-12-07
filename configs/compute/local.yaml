@@ -1,0 +1,5 @@
+environment: LOCAL
+device: cpu
+threads: 2
+data_root: data/processed
+artifact_root: data/processed/benchmarks

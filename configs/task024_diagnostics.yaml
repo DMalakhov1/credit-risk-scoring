@@ -1,0 +1,7 @@
+# Fixed before evaluating all saved Validation/OOT rows.
+chunk_size: 5000
+score_abs_tolerance: 1.0e-9
+pd_abs_tolerance: 1.0e-12
+# Historical first-100 bin-sum error was 2.27e-13 score points; historical
+# all-row inverse-PD error was 1.67e-16. These bounds allow ordinary float64
+# summation error without concealing a changed bin, coefficient or prediction.

@@ -1,0 +1,6 @@
+# Local v1.1 diagnostic outputs reviewed for the private dashboard.
+# No client values or results; the files themselves remain Git-ignored.
+dist/task024/scorecard_integrity.json: ca425954bb4e150504b97e66804e18ff2019cd0d3a8dbf9824fa166526f61440
+dist/task024/calibration_diagnostics.json: 1422aa26dc56ec9d3ee95245d768daa27ae67f0b7ad2817429dcaf44f1701af2
+dist/task024/synthetic_profiles.json: 7cb135d906004b1d19a70c1ba72c82c272b0a4aa809b8cde616ffc829d0f71aa
+dist/task025/manifest.json: bfc5eb30862d95b5139bb97fbbcaac7cd5eb81ac992e5f2123b949e90ec83c97

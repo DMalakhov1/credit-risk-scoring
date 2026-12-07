@@ -1,0 +1,12 @@
+# Train-only diagnostics: these four DPD fields contain observed -1 values.
+# -1 is treated as an unknown special state, without assigning it a meaning.
+minus_one_special:
+  - avgdbddpdlast24m_3658932P
+  - maxdbddpdlast1m_3658939P
+  - maxdbddpdtollast12m_3658940P
+  - maxdbddpdtollast6m_4187119P
+existing_missing_indicators:
+  maxdpdlast12m_727P: dpd_last12m_missing
+  maxdbddpdlast1m_3658939P: dpd_last1m_missing
+existing_minus_one_indicators:
+  maxdbddpdlast1m_3658939P: dpd_last1m_minus_one
